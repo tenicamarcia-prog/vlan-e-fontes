@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ateky Academy | Calculadora de VLANs & Fontes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-900: #002D5A;
+      --blue-800: #003B74;
+      --blue-700: #004B93;
+      --blue-600: #0F5FAF;
+      --blue-500: #2E79C7;
+      --blue-300: #8ABCE8;
+      --blue-100: #EAF4FC;
+
+      --red-800: #B6002B;
+      --red-700: #DF0036;
+      --red-500: #F0466A;
+      --red-300: #FF98AE;
+      --red-100: #FFF8ED;
+
+      --ink-900: #0F172A;
+      --ink-700: #374151;
+      --ink-500: #6B7280;
+      --border-neutral: #D1D5DB;
+      --surface-light: #F3F4F6;
+      --white: #FFFFFF;
+      --electric-blue: #00AEEF;
+      --success-green: #22C55E;
+      --warning-amber: #FFC107;
+
+      --font-display: 'Poppins', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink-900);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(46, 121, 199, 0.22), transparent 45%),
+        linear-gradient(180deg, var(--blue-900) 0%, var(--blue-700) 340px, var(--surface-light) 340px, var(--surface-light) 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .brand-title, .mode-btn, .copy-btn, .pill-btn {
+      font-family: var(--font-display);
+    }
+
+    .fade-col {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-col.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .topbar {
+      background: rgba(0, 45, 90, 0.94);
+      border-bottom: 3px solid var(--red-700);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-wordmark strong {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-wordmark span {
+      font-size: 0.72rem;
+      color: var(--white);
+      align-self: flex-end;
+      margin-top: 2px;
+      border-top: 2.5px solid var(--red-700);
+      padding-top: 2px;
+      width: 100%;
+      text-align: right;
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .academy-badge {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 59, 116, 0.7);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .mode-btn:hover {
+      background: var(--blue-600);
+      border-color: var(--blue-300);
+    }
+
+    .mode-btn.active {
+      background: var(--red-700);
+      border-color: var(--red-700);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(223, 0, 54, 0.35);
+    }
+
+    .mode-btn.active:hover {
+      background: var(--red-500);
+      border-color: var(--red-500);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, var(--blue-900) 0%, var(--blue-700) 58%, var(--blue-600) 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(138, 188, 232, 0.35);
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(0, 45, 90, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      border-bottom: 3px solid var(--red-700);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h1 span {
+      color: var(--red-300);
+    }
+
+    .hero-banner p {
+      color: var(--blue-100);
+      font-size: 0.98rem;
+      max-width: 580px;
+    }
+
+    .avatar-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-ring {
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--electric-blue), var(--blue-300), var(--red-700));
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #FFFFFF 55%, #EAF4FC 100%);
+      padding: 6px;
+      display: block;
+    }
+
+    .avatar-upload-btn {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--blue-100);
+      background: rgba(0, 45, 90, 0.72);
+      border: 1px dashed rgba(138, 188, 232, 0.55);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .avatar-upload-btn:hover {
+      background: var(--red-700);
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .calc-panel {
+      display: none;
+    }
+
+    .calc-panel.active {
+      display: block;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .columns-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-surface {
+      background: var(--white);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--blue-100);
+    }
+
+    .card-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue-900);
+    }
+
+    .card-header p {
+      font-size: 0.9rem;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-800);
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-neutral);
+      background: var(--surface-light);
+      color: var(--ink-900);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+      background: var(--white);
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(15, 95, 175, 0.16);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--blue-300);
+      background: var(--blue-100);
+      color: var(--blue-800);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+      color: var(--white);
+    }
+
+    .result-card {
+      background: linear-gradient(165deg, var(--blue-900) 0%, var(--blue-800) 100%);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--blue-500);
+      border-top: 5px solid var(--red-700);
+      padding: 24px;
+      box-shadow: 0 14px 30px rgba(0, 45, 90, 0.18);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .result-kicker {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-300);
+      margin-bottom: 4px;
+    }
+
+    .result-main {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .copy-btn {
+      background: var(--red-700);
+      border: none;
+      color: var(--white);
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--red-500);
+      transform: translateY(-1px);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .meta-box {
+      background: rgba(0, 45, 90, 0.65);
+      border: 1px solid rgba(138, 188, 232, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .meta-box small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--blue-300);
+      margin-bottom: 3px;
+    }
+
+    .meta-box strong {
+      font-size: 0.92rem;
+      color: var(--white);
+    }
+
+    .notice-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      background: rgba(255, 193, 7, 0.16);
+      border-left: 4px solid var(--warning-amber);
+      color: #FEF3C7;
+    }
+
+    .notice-box.danger {
+      background: rgba(223, 0, 54, 0.22);
+      border-left-color: var(--red-500);
+      color: #FFE4E6;
+    }
+
+    .notice-box.success {
+      background: rgba(34, 197, 94, 0.18);
+      border-left-color: var(--success-green);
+      color: #DCFCE7;
+    }
+
+    footer {
+      background: var(--blue-900);
+      color: var(--blue-100);
+      border-top: 3px solid var(--red-700);
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="logo-mark">
+          <div class="logo-wordmark">
+            <strong>Ateky</strong>
+            <span>internet</span>
+          </div>
+        </div>
+        <div class="brand-divider"></div>
+        <div class="academy-badge">ATEKY ACADEMY • OPERACIONAL</div>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" onclick="switchTab('vlan', this)">Calculadora de VLAN</button>
+        <button type="button" class="mode-btn" onclick="switchTab('fonte', this)">Fontes &amp; Voltagem</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner fade-col is-visible">
+      <div>
+        <div class="hero-kicker">TREINAMENTO &amp; SUPORTE TÉCNICO</div>
+        <h1><span>Internet, Fibra</span> e Configuração Operacional</h1>
+        <p>Selecione a OLT exata (SC ou PR), o protocolo (IPoE ou PPoE), Placa/PON ou Condomínio e consulte também a fonte correta de cada equipamento.</p>
+      </div>
+      <div class="avatar-stage">
+        <div class="avatar-ring">
+          <img id="megan-avatar" src="Megan_Lupa_2.png" alt="Megan Ateky com Lupa" />
+        </div>
+        <button type="button" id="avatar-picker-btn" class="avatar-upload-btn" onclick="document.getElementById('avatar-file-input').click()">Carregar Megan_Lupa_2.png</button>
+        <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="handleAvatarFile(event)" />
+      </div>
+    </section>
+
+    <section id="panel-vlan" class="calc-panel active">
+      <div class="columns-grid">
+        <div class="card-surface fade-col is-visible">
+          <div class="card-header">
+            <h2>Parâmetros de OLT e VLAN</h2>
+            <p>Escolha a OLT da planilha oficial para carregar concentrador, DST-NAT e regras de PON.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="vlan-olt">OLT (Santa Catarina &amp; Paraná)</label>
+              <select id="vlan-olt" onchange="onOltChange()"></select>
+            </div>
+
+            <div class="field">
+              <label for="vlan-tipo">Cenário / Autenticação</label>
+              <select id="vlan-tipo" onchange="updateVlanUI()">
+                <option value="ipoe">IPoE (Fibra Direta)</option>
+                <option value="ppoe">PPoE (Fibra Direta)</option>
+                <option value="condominio">Condomínio (Busca 1600–1748)</option>
+                <option value="bridge">ONU em Bridge (VLAN 2020)</option>
+                <option value="uru">Autentica URU (VLAN 665)</option>
+                <option value="jogos">Pool Jogos / Rota Otimizada</option>
+              </select>
+            </div>
+
+            <div class="field" id="field-placa">
+              <label for="vlan-placa">Placa</label>
+              <select id="vlan-placa" onchange="onPlacaChange()"></select>
+            </div>
+
+            <div class="field" id="field-pon">
+              <label for="vlan-pon">Porta PON</label>
+              <select id="vlan-pon" onchange="calculateVlan()"></select>
+            </div>
+
+            <div class="field full" id="field-cond-search" style="display:none;">
+              <label for="cond-input">Pesquisar Condomínio ou VLAN</label>
+              <input type="text" id="cond-input" placeholder="Ex: Micale, Nandi, 1601..." oninput="filterCondominios()" />
+            </div>
+
+            <div class="field full" id="field-cond-select" style="display:none;">
+              <label for="cond-select">Condomínio Encontrado</label>
+              <select id="cond-select" onchange="calculateVlan()"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card fade-col is-visible">
+          <div class="result-top">
+            <div>
+              <div class="result-kicker" id="vlan-label-top">OLT-MINAS • VLAN IPoE • PLACA 1 / PON 1</div>
+              <div class="result-main" id="vlan-output">VLAN 211</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('vlan-output', this)">Copiar</button>
+          </div>
+          <div class="meta-grid" id="vlan-meta"></div>
+          <div id="vlan-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-fonte" class="calc-panel">
+      <div class="columns-grid">
+        <div class="card-surface fade-col">
+          <div class="card-header">
+            <h2>Seleção de Equipamento</h2>
+            <p>Busque ou escolha o equipamento para verificar a fonte recomendada pela AtekyWiki.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="equip-search">Filtrar Equipamento</label>
+              <input type="text" id="equip-search" placeholder="Ex: ONU, Huawei, C20, Unifi..." oninput="filterEquipamentos()" />
+            </div>
+
+            <div class="field">
+              <label for="equip-select">Equipamento</label>
+              <select id="equip-select" onchange="showFonte()"></select>
+            </div>
+          </div>
+
+          <div class="quick-pills">
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('ONU ZTE / Huawei sem Telefonia')">ONU s/ Fone</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('ONU ZTE / Huawei com Telefonia')">ONU c/ Fone</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('ONU HG Wi-Fi / ONU 04F1')">ONU HG Wi-Fi</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('Roteador TP-Link Archer C20 (3 Antenas)')">Archer C20 (9V)</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('Roteador Huawei (V2 / V3 / AX2) / ZTE / TP-Link C5')">Huawei/ZTE/C5</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('ATA (Telefonia) / Smartbox')">ATA/Smartbox (5V)</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('UniFi AC (Ubiquiti)')">UniFi 24V</button>
+            <button type="button" class="pill-btn" onclick="quickSelectEquip('UniFi WiFi 6 / HD (Ubiquiti)')">UniFi 48V</button>
+          </div>
+        </div>
+
+        <div class="result-card fade-col">
+          <div class="result-top">
+            <div>
+              <div class="result-kicker">FONTE RECOMENDADA</div>
+              <div class="result-main" id="fonte-output">12.0V — 0.5A (500mA)</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('fonte-output', this)">Copiar</button>
+          </div>
+          <div class="meta-grid" id="fonte-meta"></div>
+          <div id="fonte-alert"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ATEKY ACADEMY / TREINAMENTO INTERNO • BASE OFICIAL DE OLTS, VLANS &amp; VOLTAGENS
+  </footer>
+
+  <script>
+    const AVATAR_STORAGE_KEY = 'ateky_megan_lupa_2_dataurl';
+
+    function initMeganAvatar() {
+      const img = document.getElementById('megan-avatar');
+      const btn = document.getElementById('avatar-picker-btn');
+      if (!img) return;
+
+      const saved = localStorage.getItem(AVATAR_STORAGE_KEY);
+      if (saved) {
+        img.src = saved;
+        if (btn) btn.style.display = 'none';
+        return;
+      }
+
+      const candidates = ['Megan_Lupa_2.png', 'megan_lupa_2.png', 'assets/Megan_Lupa_2.png', 'img/Megan_Lupa_2.png'];
+      let idx = 0;
+
+      img.onload = () => {
+        if (btn) btn.style.display = 'none';
+      };
+
+      const tryNext = () => {
+        if (idx < candidates.length) {
+          const path = candidates[idx++];
+          img.onerror = tryNext;
+          img.src = path;
+        } else {
+          img.onerror = null;
+          if (btn) btn.style.display = 'inline-block';
+        }
+      };
+
+      tryNext();
+    }
+
+    function handleAvatarFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        const img = document.getElementById('megan-avatar');
+        const btn = document.getElementById('avatar-picker-btn');
+        if (img) img.src = dataUrl;
+        try {
+          localStorage.setItem(AVATAR_STORAGE_KEY, dataUrl);
+        } catch (err) {}
+        if (btn) btn.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const oltsDatabase = [
+      { id: "OLT-MINAS", nome: "OLT-MINAS (Tubarão)", regiao: "SC", authIpoe: "NE40-Tubarao / NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-TB1", nome: "OLT-TB1 (Tubarão 1)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-TB2", nome: "OLT-TB2 (Tubarão 2)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-SAP", nome: "OLT-SAP (Santo Antônio de Pádua)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-S.CRIST", nome: "OLT-S.CRIST (São Cristóvão)", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-NT", nome: "OLT-NT (Nova Tubarão)", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-HUM", nome: "OLT-HUM (Humaitá)", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-CONGONHAS", nome: "OLT-CONGONHAS", regiao: "SC", authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-CAP", nome: "OLT-CAP (Capivari de Baixo)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-SANGAO", nome: "OLT-SANGAO", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-PESC", nome: "OLT-PESC (Pescaria Brava)", regiao: "SC", authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-PAROBE", nome: "OLT-PAROBE", regiao: "SC", authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+
+      { id: "OLT-URU", nome: "OLT-URU (Urussanga)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-EST.COCAL", nome: "OLT-EST.COCAL (Estação Cocal)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-COCALDOSUL", nome: "OLT-COCALDOSUL (Cocal do Sul)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-AZ", nome: "OLT-AZ (Azambuja)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-M.F", nome: "OLT-M.F (Morro da Fumaça)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-13", nome: "OLT-13 (Treze de Maio)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-VILA RICA", nome: "OLT-VILA RICA", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+
+      { id: "OLT-ORL", nome: "OLT-ORL (Orleans)", regiao: "SC", authIpoe: "NE20-Orleans", authPpoe: "NE20-Orleans", dstNat: "100.98.65.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-AMZ", nome: "OLT-AMZ (Armazém)", regiao: "SC", authIpoe: "NE20-Orleans", authPpoe: "NE20-Orleans", dstNat: "100.98.65.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-LAURO MULLER", nome: "OLT-LAURO MULLER", regiao: "SC", authIpoe: "NE20-ORL", authPpoe: "NE20-ORL", dstNat: "100.98.65.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-SL", nome: "OLT-SL (São Ludgero)", regiao: "SC", authIpoe: "NE20-SL", authPpoe: "NE20-SL", dstNat: "100.98.75.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-BN", nome: "OLT-BN (Braço do Norte)", regiao: "SC", authIpoe: "NE20-SL", authPpoe: "NE20-SL", dstNat: "100.98.75.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+
+      { id: "OLT-JAM ( PR )", nome: "OLT-JAM (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-EPN ( PR )", nome: "OLT-EPN (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-CAJ ( PR )", nome: "OLT-CAJ (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-STE (PR)", nome: "OLT-STE (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-AMR ( PR )", nome: "OLT-AMR (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-BVI ( PR)", nome: "OLT-BVI (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-PLR ( PR)", nome: "OLT-PLR (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-VTA ( PR)", nome: "OLT-VTA (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-BAC ( PR)", nome: "OLT-BAC (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
+      { id: "OLT-GNI (PR)", nome: "OLT-GNI (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true }
+    ];
+
+    const condominios = [
+      { vlan: 1600, nome: "DI PADUA RESIDENCIAL" },
+      { vlan: 1601, nome: "RESIDENCIAL MICALE 56" },
+      { vlan: 1602, nome: "RESIDENCIAL MANDALA" },
+      { vlan: 1603, nome: "39933 EDIFICIO SEM REFERENCIA" },
+      { vlan: 1604, nome: "RESIDENCIAL DONAMARCI" },
+      { vlan: 1605, nome: "COND. RESIDENCIAL VIDAL RAMOS" },
+      { vlan: 1606, nome: "EDIFICIO ALGARVE" },
+      { vlan: 1607, nome: "RESIDENCIAL SANTO ANTONIO DE PADUA" },
+      { vlan: 1608, nome: "RESIDENCIAL CASTELON" },
+      { vlan: 1609, nome: "EDIFICIO KAROLINA" },
+      { vlan: 1610, nome: "RESIDENCIAL TOSCANA" },
+      { vlan: 1611, nome: "RESIDENCIAL PREMIUM" },
+      { vlan: 1612, nome: "RESIDENCIAL VERDE VALE" },
+      { vlan: 1613, nome: "RESIDENCIAL TUBARAO 1405" },
+      { vlan: 1614, nome: "CONDOMINIO MORADA DO SOL" },
+      { vlan: 1615, nome: "EDIFICIO LUIZ CATARINA" },
+      { vlan: 1616, nome: "RESIDENCIAL DUBAI 88" },
+      { vlan: 1617, nome: "EDIFICIO NORLENE" },
+      { vlan: 1618, nome: "47478 - EDIFICIO SEM FERENCIA" },
+      { vlan: 1619, nome: "EDIFICIO WALTER ZUMBLICK" },
+      { vlan: 1620, nome: "EDIFICIO NANDI" },
+      { vlan: 1621, nome: "CONDOMINIO MORADA DAS FLORES" },
+      { vlan: 1622, nome: "EDIFICIO DE PIERI" },
+      { vlan: 1623, nome: "RESIDENCIAL MAEVVA" },
+      { vlan: 1624, nome: "EDIFICIO KNABEN" },
+      { vlan: 1625, nome: "EDIFICIO WILLIAN JU" },
+      { vlan: 1626, nome: "EDIFICIO JULIANA" },
+      { vlan: 1627, nome: "CONDOMINIO COSTA DA ESMERALDA" },
+      { vlan: 1628, nome: "51942 - EDIFICIO SEM REFERENCIA" },
+      { vlan: 1629, nome: "EDIFICIO MOREIRA MAYA 126" },
+      { vlan: 1630, nome: "RESIDENCIAL ELISA" },
+      { vlan: 1631, nome: "RESIDENCIAL GUEDERT" },
+      { vlan: 1632, nome: "EDIFICIO MIRADOR" },
+      { vlan: 1633, nome: "RESIDENCIAL CARVALHO CABRAL" },
+      { vlan: 1634, nome: "EDIFICIO DOM MANOEL" },
+      { vlan: 1635, nome: "EDIFICIO RAULINA VITORASSI NANDI" },
+      { vlan: 1636, nome: "RESIDENCIAL TORRE TREVISO" },
+      { vlan: 1637, nome: "RESIDENCIAL VILA DE PADUA" },
+      { vlan: 1638, nome: "76269 - EDIFICIO SEM REFERENCIA 12" },
+      { vlan: 1639, nome: "RESIDENCIAL OURO BRANCO" },
+      { vlan: 1640, nome: "EDIFICIO RB II 395" },
+      { vlan: 1641, nome: "RESIDENCIAL BELMONTE 135" },
+      { vlan: 1642, nome: "EDIFICIO VALENCIA 591" },
+      { vlan: 1643, nome: "RESIDENCIAL MARCELHA 858" },
+      { vlan: 1644, nome: "RESIDENCIAL OLYMPIA 110" },
+      { vlan: 1645, nome: "EDIFICIO MORGANA 760" },
+      { vlan: 1646, nome: "EDIFICIO DONALANE" },
+      { vlan: 1647, nome: "RESIDENCIAL SAO JOAO DEL REY" },
+      { vlan: 1648, nome: "EDIFICIO BOING 131" },
+      { vlan: 1649, nome: "RESIDENCIAL SAO JUDAS TADEU" },
+      { vlan: 1650, nome: "EDIFICIO DANNY 481" },
+      { vlan: 1651, nome: "EDIFICIO LEAO DOS REIS 1048" },
+      { vlan: 1652, nome: "RESIDENCIAL PETRUS 199" },
+      { vlan: 1653, nome: "EDIFICIO ALDO FELIPPE" },
+      { vlan: 1654, nome: "EDIFICIO LILIANE" },
+      { vlan: 1655, nome: "EDIFICIO KARINE" },
+      { vlan: 1656, nome: "RESIDENCIAL LIVORNO" },
+      { vlan: 1657, nome: "EDIFICIO ANA PAULA 369" },
+      { vlan: 1658, nome: "RESIDENCIAL SAO JOSE" },
+      { vlan: 1659, nome: "CONDOMINIO JOANA DE ANGELIS" },
+      { vlan: 1660, nome: "EDIFICIO CHRISTINA 05" },
+      { vlan: 1661, nome: "EDIFICIO ROSANA" },
+      { vlan: 1662, nome: "EDIFICIO NANDI 405" },
+      { vlan: 1663, nome: "EDIFICIO FOCKINK" },
+      { vlan: 1664, nome: "RESIDENCIAL FLOR DE JADE" },
+      { vlan: 1665, nome: "EDIFICIO JUNIOR 161" },
+      { vlan: 1666, nome: "RESIDENCIAL MIRANTE DA LAGOA" },
+      { vlan: 1667, nome: "RESIDENCIAL MILANO 1433" },
+      { vlan: 1668, nome: "EDIFICIO FIRENZE (CENTRO) SAP" },
+      { vlan: 1669, nome: "60188 EDIFICIO SEM REFERENCIA" },
+      { vlan: 1670, nome: "EDIFICIO COLINAS" },
+      { vlan: 1671, nome: "EDIFICIO DR SANDRA ESPINDOLA SAP" },
+      { vlan: 1672, nome: "EDIFICIO LAIS" },
+      { vlan: 1673, nome: "RESIDENCIAL MARIA ELISA 143" },
+      { vlan: 1674, nome: "36379-EDIFICIO SEM REFERENCIA" },
+      { vlan: 1675, nome: "36462 EDIFICIO SEM REFERENCIA" },
+      { vlan: 1676, nome: "EDIFICIO DANDOLINI" },
+      { vlan: 1677, nome: "EDIFICIO BELA VISTA 1001" },
+      { vlan: 1678, nome: "EDIFICIO SANTA CRUZ" },
+      { vlan: 1679, nome: "RESIDENCIAL CAMPANILLE" },
+      { vlan: 1680, nome: "RESIDENCIAL BLUE MOON" },
+      { vlan: 1681, nome: "RESIDENCIAL PARTENON 387" },
+      { vlan: 1682, nome: "RESIDENCIAL RUI BARBOSA" },
+      { vlan: 1683, nome: "RESIDENCIAL FRANCHESCA" },
+      { vlan: 1684, nome: "EDIFICIO ILHA DO ARVOREDO" },
+      { vlan: 1685, nome: "RESIDENCIAL OTTO PEDRO ZANDOMEN" },
+      { vlan: 1686, nome: "RESIDENCIAL SAO TOME 2272" },
+      { vlan: 1687, nome: "EDIFICIO DONA LEONTINA 336" },
+      { vlan: 1688, nome: "EDIFICIO ZACARON 368" },
+      { vlan: 1689, nome: "63353-EDIFICIO SEM REFERENCIA 381" },
+      { vlan: 1690, nome: "RESIDENCIAL COPENHAGUE 202" },
+      { vlan: 1691, nome: "RESIDENCIAL DONA TEREZA" },
+      { vlan: 1692, nome: "EDIFICIO ISABELA 76" },
+      { vlan: 1693, nome: "RESIDENCIAL VALENCIA SN" },
+      { vlan: 1694, nome: "EDIFICIO MONET" },
+      { vlan: 1695, nome: "KITNETS MERCADO NUNES" },
+      { vlan: 1696, nome: "RESIDENCIAL BARILOCHE 87" },
+      { vlan: 1697, nome: "EDIFICIO VILLE DI SORRENTO 428" },
+      { vlan: 1698, nome: "EDIFICIO RAMENEL 1766" },
+      { vlan: 1699, nome: "EDIFICIO ALDO NASCIMENTO 577" },
+      { vlan: 1700, nome: "EDIFICIO JR 2" },
+      { vlan: 1701, nome: "RESIDENCIAL MONTEREY" },
+      { vlan: 1702, nome: "RESIDENCIAL MORADA DAS BROMELIA" },
+      { vlan: 1703, nome: "RESIDENCIAL MIRABILIS 129" },
+      { vlan: 1704, nome: "69150-EDIFICIO SEM REFERENCIA 768" },
+      { vlan: 1705, nome: "RESIDENCIAL NILTON CARARA NANDI 3" },
+      { vlan: 1706, nome: "70100 - EDIFICIO SEM REFERENCIA 2" },
+      { vlan: 1707, nome: "44170-EDIFICIO SEM REFERENCIA" },
+      { vlan: 1708, nome: "RESIDENCIAL TORRE FORTE" },
+      { vlan: 1709, nome: "RESIDENCIAL SCARPATO" },
+      { vlan: 1710, nome: "RESIDENCIAL MORADA DAS ROSAS" },
+      { vlan: 1711, nome: "EDIFICIO SOFIA 237" },
+      { vlan: 1712, nome: "EDIFICIO JAILSON CARDOSO" },
+      { vlan: 1713, nome: "EDIFICIO IRMAOS NANDI" },
+      { vlan: 1714, nome: "EDIFICIO SAO PEDRO 160" },
+      { vlan: 1715, nome: "EDIFICIO VOLPATO 70" },
+      { vlan: 1716, nome: "RESIDENCIAL MONTE LUGANO" },
+      { vlan: 1717, nome: "EDIFICIO JANDIRA" },
+      { vlan: 1718, nome: "EDIFICIO NATALIA 452" },
+      { vlan: 1719, nome: "EDIFICIO CALEGARI" },
+      { vlan: 1720, nome: "EDIFICIO EDUARDO 2" },
+      { vlan: 1721, nome: "EDIFICIO VILLA DE MONTALCINO" },
+      { vlan: 1722, nome: "RESIDENCIAL TORRE VERONA" },
+      { vlan: 1723, nome: "EDIFICIO VERONI" },
+      { vlan: 1724, nome: "EDIFICIO RODRIGUES" },
+      { vlan: 1725, nome: "EDIFICIO SOUZA MEDEIROS" },
+      { vlan: 1726, nome: "EDIFICIO TIBERIO NANDI" },
+      { vlan: 1727, nome: "43516- EDIFICIO SEM REFERENCIA" },
+      { vlan: 1728, nome: "EDIFICIO B. BORGES" },
+      { vlan: 1729, nome: "RESIDENCIAL VITALE" },
+      { vlan: 1730, nome: "EDIFICIO PIEMONT" },
+      { vlan: 1731, nome: "RESIDENCIAL VITORIA" },
+      { vlan: 1732, nome: "LOFT CLUB RESIDENCE" },
+      { vlan: 1733, nome: "EDIFICIO FRECCIA" },
+      { vlan: 1734, nome: "EDIFICIO ALBUQUERQUE" },
+      { vlan: 1735, nome: "EDIFICIO TORRE TURIN" },
+      { vlan: 1736, nome: "EDIFICIO FERREIRA" },
+      { vlan: 1737, nome: "EDIFICIO DONA ANGELA" },
+      { vlan: 1738, nome: "EDIFICIO INTELSEG 304" },
+      { vlan: 1739, nome: "RESIDENCIAL CARRARA 434" },
+      { vlan: 1740, nome: "RESIDENCIAL BRESSAN 59" },
+      { vlan: 1741, nome: "CONDOMINIO RESIDENCIAL PETROPOLI" },
+      { vlan: 1742, nome: "73076- EDIFICIO SEM REFERENCIA" },
+      { vlan: 1743, nome: "73370-EDIFICIO SEM REFERENCIA 394" },
+      { vlan: 1744, nome: "74125- EDIFICIO SEM REFERENCIA 938" },
+      { vlan: 1745, nome: "RESIDENCIAL MONTE BERICO" },
+      { vlan: 1746, nome: "78021- EDIFICIO SEM REFERENCIA 38" },
+      { vlan: 1747, nome: "EDIFICIO PORTO 1056" },
+      { vlan: 1748, nome: "CONDOMINIO RESIDENCIAL SAO JOSE" }
+    ];
+
+    const equipamentos = [
+      {
+        nome: "ATA (Telefonia) / Smartbox",
+        fonte: "5.0V — 2.0A (Bivolt 110V-220V)",
+        conector: "P4",
+        modelosRef: "Fonte 5V 2A",
+        aceita12v2a: false,
+        alertaTipo: "warning",
+        obs: "Utilizada em ATA (Telefonia) e Smartbox."
+      },
+      {
+        nome: "ONU Mini",
+        fonte: "12.0V — 0.5A (500mA)",
+        conector: "P4",
+        modelosRef: "AC/DC Adaptor Model 1205",
+        aceita12v2a: true,
+        alertaTipo: "success",
+        obs: "Compatível com fontes 12V de amperagem igual ou superior (ex.: 12V 2000mA Hayonik FTCI 12/2)."
+      },
+      {
+        nome: "ONU ZTE / Huawei sem Telefonia",
+        fonte: "12.0V — 0.5A (500mA)",
+        conector: "P4",
+        modelosRef: "AC/DC Adaptor Model 1205",
+        aceita12v2a: true,
+        alertaTipo: "success",
+        obs: "Utilizada em ONU Mini, ONU ZTE sem Telefonia e ONU Huawei sem Telefonia."
+      },
+      {
+        nome: "ONU ZTE / Huawei com Telefonia",
+        fonte: "12.0V — 1.0A (1000mA)",
+        conector: "P4",
+        modelosRef: "Amigo AMS159A-1201000FV / Huawei HW-120100E01 / Hayonik FTCI 12/1",
+        aceita12v2a: true,
+        alertaTipo: "success",
+        obs: "Não utilizar fonte com voltagem diferente ou amperagem menor que a exigida."
+      },
+      {
+        nome: "ONU B7G / ONU FG",
+        fonte: "12.0V — 1.0A (1000mA)",
+        conector: "P4",
+        modelosRef: "Huawei HW-120100E01 / Hayonik FTCI 12/1",
+        aceita12v2a: true,
+        alertaTipo: "success",
+        obs: "Compatível com fonte 12V 2000mA (Hayonik FTCI 12/2)."
+      },
+      {
+        nome: "Roteador Huawei (V2 / V3 / AX2) / ZTE / TP-Link C5",
+        fonte: "12.0V — 1.0A (1000mA)",
+        conector: "P4",
+        modelosRef: "Huawei HW-120100E01 / Amigo AMS159A / Hayonik FTCI 12/1",
+        aceita12v2a: true,
+        alertaTipo: "warning",
+        obs: "Evite usar fonte de 9V (Archer C20 / Switch) para não causar quedas de conexão."
+      },
+      {
+        nome: "ONU HG Wi-Fi / ONU 04F1",
+        fonte: "12.0V — 1.5A (1500mA)",
+        conector: "P4",
+        modelosRef: "Power Adapter RD1201500-C55-81BG",
+        aceita12v2a: true,
+        alertaTipo: "warning",
+        obs: "Indicada para ONU 04F1 e ONU HG Wi-Fi."
+      },
+      {
+        nome: "Roteador TP-Link Archer C20 (3 Antenas)",
+        fonte: "9.0V — 0.6A (600mA)",
+        conector: "P4",
+        modelosRef: "Amigo AMS195-0900600FV (9V 0.6A)",
+        aceita12v2a: false,
+        alertaTipo: "danger",
+        obs: "Usada em Archer C20 (3 antenas) e Switch TP-Link. Em roteador que não seja 3 antenas ou SW, gera quedas de conexão."
+      },
+      {
+        nome: "Switch TP-Link (Condomínio)",
+        fonte: "9.0V — 0.6A (600mA)",
+        conector: "P4",
+        modelosRef: "Amigo AMS195-0900600FV (9V 0.6A)",
+        aceita12v2a: false,
+        alertaTipo: "warning",
+        obs: "Exclusiva para SW TP-Link (Condomínio) e Archer C20."
+      },
+      {
+        nome: "RB MikroTik GR3 (RouterBOARD)",
+        fonte: "24.0V — 0.38A / 1.2A (28.8W)",
+        conector: "P4 / PoE",
+        modelosRef: "ULLPOWER SAW30-240-1200G (24.0V 1.2A)",
+        aceita12v2a: false,
+        alertaTipo: "warning",
+        obs: "Fonte utilizada em RB (MikroTik GR3)."
+      },
+      {
+        nome: "UniFi AC (Ubiquiti)",
+        fonte: "PoE 24V — 0.5A",
+        conector: "LAN / POE",
+        modelosRef: "Injetor PoE 24V 0.5A",
+        aceita12v2a: false,
+        alertaTipo: "warning",
+        obs: "UniFi AC requer PoE 24V."
+      },
+      {
+        nome: "UniFi WiFi 6 / HD (Ubiquiti)",
+        fonte: "PoE 48V — 0.5A",
+        conector: "LAN / POE",
+        modelosRef: "Injetor PoE 48V 0.5A",
+        aceita12v2a: false,
+        alertaTipo: "danger",
+        obs: "UniFi WiFi 6 / HD requer PoE 48V."
+      }
+    ];
+
+    function initColumnFade() {
+      const cols = document.querySelectorAll('.fade-col');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      cols.forEach((col) => observer.observe(col));
+    }
+
+    function populateOlts() {
+      const sel = document.getElementById('vlan-olt');
+      sel.innerHTML = '';
+
+      const groupSC = document.createElement('optgroup');
+      groupSC.label = "Santa Catarina (SC)";
+      const groupPR = document.createElement('optgroup');
+      groupPR.label = "Paraná (PR)";
+
+      oltsDatabase.forEach(olt => {
+        const opt = document.createElement('option');
+        opt.value = olt.id;
+        opt.textContent = olt.nome;
+        if (olt.regiao === "PR") groupPR.appendChild(opt);
+        else groupSC.appendChild(opt);
+      });
+
+      sel.appendChild(groupSC);
+      sel.appendChild(groupPR);
+      sel.value = oltsDatabase[0].id;
+    }
+
+    function getSelectedOlt() {
+      const id = document.getElementById('vlan-olt').value;
+      return oltsDatabase.find(o => o.id === id) || oltsDatabase[0];
+    }
+
+    function onOltChange() {
+      const tipo = document.getElementById('vlan-tipo').value;
+      if (tipo === 'ipoe' || tipo === 'ppoe') {
+        populatePlacasPons();
+      }
+      calculateVlan();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.mode-btn').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.calc-panel').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById(tab === 'vlan' ? 'panel-vlan' : 'panel-fonte').classList.add('active');
+
+      setTimeout(() => {
+        document.querySelectorAll('.calc-panel.active .fade-col').forEach(el => el.classList.add('is-visible'));
+      }, 60);
+    }
+
+    function populatePlacasPons() {
+      const tipo = document.getElementById('vlan-tipo').value;
+      const placaSel = document.getElementById('vlan-placa');
+      const prevPlaca = parseInt(placaSel.value, 10) || 1;
+      const prevPon = parseInt(document.getElementById('vlan-pon').value, 10) || 1;
+
+      const placasIpoe = [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15];
+      const placasPpoe = [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16];
+      const lista = tipo === 'ppoe' ? placasPpoe : placasIpoe;
+
+      placaSel.innerHTML = '';
+      lista.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = String(p);
+        opt.textContent = `Placa ${p}`;
+        placaSel.appendChild(opt);
+      });
+
+      placaSel.value = lista.includes(prevPlaca) ? String(prevPlaca) : String(lista[0]);
+      updatePonOptions(prevPon);
+    }
+
+    function updatePonOptions(preferredPon = 1) {
+      const olt = getSelectedOlt();
+      const tipo = document.getElementById('vlan-tipo').value;
+      const placa = parseInt(document.getElementById('vlan-placa').value, 10);
+      const ponSel = document.getElementById('vlan-pon');
+      ponSel.innerHTML = '';
+
+      let maxPon = olt.maxPonDefault || 8;
+      if (tipo === 'ppoe' && placa === 14 && olt.ppoePlaca14Pon16) {
+        maxPon = 16;
+      }
+
+      for (let i = 1; i <= maxPon; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `PON ${i}`;
+        ponSel.appendChild(opt);
+      }
+
+      ponSel.value = preferredPon <= maxPon ? String(preferredPon) : '1';
+    }
+
+    function onPlacaChange() {
+      const ponAtual = parseInt(document.getElementById('vlan-pon').value, 10) || 1;
+      updatePonOptions(ponAtual);
+      calculateVlan();
+    }
+
+    function updateVlanUI() {
+      const tipo = document.getElementById('vlan-tipo').value;
+      const fPlaca = document.getElementById('field-placa');
+      const fPon = document.getElementById('field-pon');
+      const fCondSearch = document.getElementById('field-cond-search');
+      const fCondSelect = document.getElementById('field-cond-select');
+
+      fPlaca.style.display = 'none';
+      fPon.style.display = 'none';
+      fCondSearch.style.display = 'none';
+      fCondSelect.style.display = 'none';
+
+      if (tipo === 'ipoe' || tipo === 'ppoe') {
+        fPlaca.style.display = 'flex';
+        fPon.style.display = 'flex';
+        populatePlacasPons();
+      } else if (tipo === 'condominio') {
+        fCondSearch.style.display = 'flex';
+        fCondSelect.style.display = 'flex';
+        filterCondominios();
+        return;
+      }
+
+      calculateVlan();
+    }
+
+    function filterCondominios() {
+      const termo = document.getElementById('cond-input').value.toLowerCase().trim();
+      const sel = document.getElementById('cond-select');
+      const prev = sel.value;
+      sel.innerHTML = '';
+
+      const filtrados = condominios.filter(c =>
+        c.nome.toLowerCase().includes(termo) || String(c.vlan).includes(termo)
+      );
+
+      if (!filtrados.length) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Nenhum condomínio encontrado';
+        sel.appendChild(opt);
+      } else {
+        filtrados.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = String(c.vlan);
+          opt.textContent = `VLAN ${c.vlan} — ${c.nome}`;
+          sel.appendChild(opt);
+        });
+        if (filtrados.some(c => String(c.vlan) === prev)) sel.value = prev;
+      }
+
+      calculateVlan();
+    }
+
+    function calculateVlan() {
+      const olt = getSelectedOlt();
+      const tipo = document.getElementById('vlan-tipo').value;
+      const labelTop = document.getElementById('vlan-label-top');
+      const output = document.getElementById('vlan-output');
+      const meta = document.getElementById('vlan-meta');
+      const note = document.getElementById('vlan-note');
+
+      note.innerHTML = '';
+
+      if (tipo === 'ipoe') {
+        const placa = parseInt(document.getElementById('vlan-placa').value, 10);
+        const pon = parseInt(document.getElementById('vlan-pon').value, 10);
+        const vlan = `2${placa}${pon}`;
+        labelTop.textContent = `${olt.id} • IPoE • PLACA ${placa} / PON ${pon}`;
+        output.textContent = `VLAN ${vlan}`;
+        meta.innerHTML = `
+          <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
+          <div class="meta-box"><small>Autenticador</small><strong>${olt.authIpoe}</strong></div>
+          <div class="meta-box"><small>Bloco DST-NAT</small><strong>${olt.dstNat}</strong></div>
+          <div class="meta-box"><small>Pool Jogos</small><strong>${olt.jogosIpoe}</strong></div>
+        `;
+      } else if (tipo === 'ppoe') {
+        const placa = parseInt(document.getElementById('vlan-placa').value, 10);
+        const pon = parseInt(document.getElementById('vlan-pon').value, 10);
+        let vlan = '';
+        if (placa >= 1 && placa <= 8) vlan = `${placa}${pon}`;
+        else if (placa === 14) vlan = `14${pon}`;
+        else vlan = `3${placa}${pon}`;
+
+        labelTop.textContent = `${olt.id} • PPoE • PLACA ${placa} / PON ${pon}`;
+        output.textContent = `VLAN ${vlan}`;
+        meta.innerHTML = `
+          <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
+          <div class="meta-box"><small>Autenticador</small><strong>${olt.authPpoe}</strong></div>
+          <div class="meta-box"><small>Bloco DST-NAT</small><strong>${olt.dstNat}</strong></div>
+          <div class="meta-box"><small>Pool Jogos / TB</small><strong>${olt.jogosPpoe}</strong></div>
+        `;
+      } else if (tipo === 'condominio') {
+        const vlan = document.getElementById('cond-select').value;
+        if (!vlan) {
+          labelTop.textContent = `${olt.id} • SEM RESULTADO`;
+          output.textContent = 'Não encontrado';
+          meta.innerHTML = '';
+          return;
+        }
+        const item = condominios.find(c => String(c.vlan) === String(vlan));
+        labelTop.textContent = `${olt.id} • ${item ? item.nome : 'CONDOMÍNIO'}`;
+        output.textContent = `VLAN ${vlan}`;
+        meta.innerHTML = `
+          <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
+          <div class="meta-box"><small>Condomínio</small><strong>${item ? item.nome : '-'}</strong></div>
+          <div class="meta-box"><small>Pool Jogos Condomínio</small><strong>VLAN 557</strong></div>
+          <div class="meta-box"><small>Autenticador</small><strong>${olt.authIpoe}</strong></div>
+        `;
+      } else if (tipo === 'bridge') {
+        labelTop.textContent = `${olt.id} • ONU EM BRIDGE`;
+        output.textContent = 'VLAN 2020';
+        meta.innerHTML = `
+          <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
+          <div class="meta-box"><small>Cenário</small><strong>ONU em Bridge</strong></div>
+          <div class="meta-box"><small>Autenticador</small><strong>${olt.authIpoe}</strong></div>
+        `;
+      } else if (tipo === 'uru') {
+        labelTop.textContent = `${olt.id} • AUTENTICA URU`;
+        output.textContent = olt.uru === "665" ? "VLAN 665" : "Não possui (PR)";
+        meta.innerHTML = `
+          <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
+          <div class="meta-box"><small>Status URU</small><strong>${olt.uru}</strong></div>
+          <div class="meta-box"><small>Bloco DST-NAT</small><strong>${olt.dstNat}</strong></div>
+        `;
+        if (olt.uru !== "665") {
+          note.innerHTML = `<div class="notice-box danger"><strong>Atenção:</strong> As OLTs da regional Paraná (NE8K-JAM) não utilizam AUTENTICA URU 665.</div>`;
+        }
+      } else if (tipo === 'jogos') {
+        labelTop.textContent = `${olt.id} • POOL JOGOS`;
+        output.textContent = olt.regiao === "PR" ? "IPoE PR: 552" : "IPoE 556 | PPoE 555 | Cond 557";
+        meta.innerHTML = `
+          <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
+          <div class="meta-box"><small>Regra IPoE</small><strong>${olt.jogosIpoe}</strong></div>
+          <div class="meta-box"><small>Regra PPoE / TB</small><strong>${olt.jogosPpoe}</strong></div>
+        `;
+      }
+    }
+
+    function populateEquipamentos(lista = equipamentos, preferredName = null) {
+      const sel = document.getElementById('equip-select');
+      const alvo = preferredName || sel.value;
+      sel.innerHTML = '';
+
+      lista.forEach(eq => {
+        const opt = document.createElement('option');
+        opt.value = eq.nome;
+        opt.textContent = eq.nome;
+        sel.appendChild(opt);
+      });
+
+      if (lista.some(eq => eq.nome === alvo)) sel.value = alvo;
+      else if (lista.length) sel.value = lista[0].nome;
+
+      showFonte();
+    }
+
+    function filterEquipamentos() {
+      const termo = document.getElementById('equip-search').value.toLowerCase().trim();
+      const filtrados = equipamentos.filter(eq =>
+        eq.nome.toLowerCase().includes(termo) ||
+        eq.fonte.toLowerCase().includes(termo) ||
+        eq.modelosRef.toLowerCase().includes(termo)
+      );
+
+      if (filtrados.length) {
+        populateEquipamentos(filtrados);
+      } else {
+        document.getElementById('equip-select').innerHTML = '<option value="">Nenhum equipamento encontrado</option>';
+        document.getElementById('fonte-output').textContent = 'Não encontrado';
+        document.getElementById('fonte-meta').innerHTML = '';
+        document.getElementById('fonte-alert').innerHTML = '';
+      }
+    }
+
+    function quickSelectEquip(nomeExato) {
+      document.getElementById('equip-search').value = '';
+      populateEquipamentos(equipamentos, nomeExato);
+    }
+
+    function showFonte() {
+      const nomeSel = document.getElementById('equip-select').value;
+      const eq = equipamentos.find(item => item.nome === nomeSel);
+      if (!eq) return;
+
+      document.getElementById('fonte-output').textContent = eq.fonte;
+      document.getElementById('fonte-meta').innerHTML = `
+        <div class="meta-box"><small>Equipamento</small><strong>${eq.nome}</strong></div>
+        <div class="meta-box"><small>Conector</small><strong>${eq.conector}</strong></div>
+        <div class="meta-box"><small>Referência</small><strong>${eq.modelosRef}</strong></div>
+        <div class="meta-box"><small>Aceita 12V 2000mA?</small><strong>${eq.aceita12v2a ? 'Sim (12V)' : 'Não'}</strong></div>
+      `;
+
+      const cls = eq.alertaTipo === 'danger' ? 'notice-box danger' :
+                  eq.alertaTipo === 'success' ? 'notice-box success' : 'notice-box';
+
+      document.getElementById('fonte-alert').innerHTML = `
+        <div class="${cls}"><strong>Observação:</strong> ${eq.obs}</div>
+      `;
+    }
+
+    function copyText(elementId, btn) {
+      const texto = document.getElementById(elementId).textContent;
+      if (!texto || texto === 'Não encontrado') return;
+
+      const onSuccess = () => {
+        if (!btn) return;
+        const original = btn.textContent;
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = original; }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(onSuccess).catch(() => fallbackCopy(texto, onSuccess));
+      } else {
+        fallbackCopy(texto, onSuccess);
+      }
+    }
+
+    function fallbackCopy(texto, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    initMeganAvatar();
+    populateOlts();
+    updateVlanUI();
+    populateEquipamentos();
+    initColumnFade();
+  </script>
+</body>
+</html>
