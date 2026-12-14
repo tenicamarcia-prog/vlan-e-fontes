@@ -541,7 +541,7 @@
       <div>
         <div class="hero-kicker">TREINAMENTO &amp; SUPORTE TÉCNICO</div>
         <h1><span>Internet, Fibra</span> e Configuração Operacional</h1>
-        <p>Selecione a OLT exata (SC ou PR), o protocolo (IPoE ou PPoE), Placa/PON ou Condomínio e consulte também a fonte correta de cada equipamento.</p>
+        <p>Selecione a OLT exata (SC ou PR), o protocolo (IPoE ou PPoE), Placa (1–8 e 11–16) / PON (1–16) ou Condomínio e consulte também a fonte correta de cada equipamento.</p>
       </div>
       <div class="avatar-stage">
         <div class="avatar-ring">
@@ -557,7 +557,7 @@
         <div class="card-surface fade-col is-visible">
           <div class="card-header">
             <h2>Parâmetros de OLT e VLAN</h2>
-            <p>Escolha a OLT da planilha oficial para carregar concentrador, DST-NAT e regras de PON.</p>
+            <p>Escolha a OLT das planilhas oficiais (Vlans iPoE e Vlan PPoE) para carregar concentrador, DST-NAT, rotas e regras de Placa/PON.</p>
           </div>
 
           <div class="form-grid">
@@ -603,7 +603,7 @@
         <div class="result-card fade-col is-visible">
           <div class="result-top">
             <div>
-              <div class="result-kicker" id="vlan-label-top">OLT-MINAS • VLAN IPoE • PLACA 1 / PON 1</div>
+              <div class="result-kicker" id="vlan-label-top">OLT-MINAS • IPoE • PLACA 1 / PON 1</div>
               <div class="result-main" id="vlan-output">VLAN 211</div>
             </div>
             <button type="button" class="copy-btn" onclick="copyText('vlan-output', this)">Copiar</button>
@@ -719,43 +719,43 @@
     }
 
     const oltsDatabase = [
-      { id: "OLT-MINAS", nome: "OLT-MINAS (Tubarão)", regiao: "SC", authIpoe: "NE40-Tubarao / NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-TB1", nome: "OLT-TB1 (Tubarão 1)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-TB2", nome: "OLT-TB2 (Tubarão 2)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-SAP", nome: "OLT-SAP (Santo Antônio de Pádua)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-S.CRIST", nome: "OLT-S.CRIST (São Cristóvão)", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-NT", nome: "OLT-NT (Nova Tubarão)", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-HUM", nome: "OLT-HUM (Humaitá)", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-CONGONHAS", nome: "OLT-CONGONHAS", regiao: "SC", authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-CAP", nome: "OLT-CAP (Capivari de Baixo)", regiao: "SC", authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-SANGAO", nome: "OLT-SANGAO", regiao: "SC", authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-PESC", nome: "OLT-PESC (Pescaria Brava)", regiao: "SC", authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-PAROBE", nome: "OLT-PAROBE", regiao: "SC", authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "100.125.124.0/24 | 100.126.124.0/24 | 100.127.124.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-MINAS", nome: "OLT-MINAS (Tubarão)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE40-Tubarao / NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-TB1", nome: "OLT-TB1 (Tubarão 1)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4,5,6,7,8], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao (SAP: 2121)", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-TB2", nome: "OLT-TB2 (Tubarão 2)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4,5,6,7,8,11,12], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-SAP", nome: "OLT-SAP (Santo Antônio de Pádua)", regiao: "SC", prefixoIpoe: "6", prefixoPpoe: "16", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K SAP", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-S.CRIST", nome: "OLT-S.CRIST (São Cristóvão)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE40-Tubarao (BVI: 552)", authPpoe: "NE40-Tubarao (BVI: 552)", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-NT", nome: "OLT-NT (Nova Tubarão)", regiao: "SC", prefixoIpoe: "1", prefixoPpoe: "11", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE40-Tubarao (URU: 159 / SL: 399)", authPpoe: "NE40-Tubarao (URU: 159 / SL: 399)", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-HUM", nome: "OLT-HUM (Humaitá)", regiao: "SC", prefixoIpoe: "3", prefixoPpoe: "13", placasIpoe: [1,2,3,4,5,6,7,8,11,12], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE40-Tubarao (SL: 901 / SAP: 902)", authPpoe: "NE40-Tubarao (SL: 901 / SAP: 902)", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-CONGONHAS", nome: "OLT-CONGONHAS", regiao: "SC", prefixoIpoe: "8", prefixoPpoe: "18", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-CAP", nome: "OLT-CAP (Capivari de Baixo)", regiao: "SC", prefixoIpoe: "4", prefixoPpoe: "14", placasIpoe: [1,2,3,4,5,6,7,8,11,12], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K SAP / NE40-Tubarao", authPpoe: "NE40-Tubarao (URU: 926)", dstNat: "100.117.62.0/23 | RBNAT01 100.125.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-SANGAO", nome: "OLT-SANGAO", regiao: "SC", prefixoIpoe: "5", prefixoPpoe: "15", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE40-Tubarao", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-PESC", nome: "OLT-PESC (Pescaria Brava)", regiao: "SC", prefixoIpoe: "7", prefixoPpoe: "17", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-PAROBE", nome: "OLT-PAROBE", regiao: "SC", prefixoIpoe: "9", prefixoPpoe: "19", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-SAP", authPpoe: "NE40-Tubarao", dstNat: "RBNAT01 100.125.124.0/24 | RBNAT02 100.126.124.0/24 | RBNAT03 100.127.124.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
 
-      { id: "OLT-URU", nome: "OLT-URU (Urussanga)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-EST.COCAL", nome: "OLT-EST.COCAL (Estação Cocal)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-COCALDOSUL", nome: "OLT-COCALDOSUL (Cocal do Sul)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-AZ", nome: "OLT-AZ (Azambuja)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-M.F", nome: "OLT-M.F (Morro da Fumaça)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-13", nome: "OLT-13 (Treze de Maio)", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-VILA RICA", nome: "OLT-VILA RICA", regiao: "SC", authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-URU", nome: "OLT-URU (Urussanga)", regiao: "SC", prefixoIpoe: "1", prefixoPpoe: "11", placasIpoe: [1,2,3,4,5,6,7,8,11,12], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-EST.COCAL", nome: "OLT-EST.COCAL (Estação Cocal)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-COCALDOSUL", nome: "OLT-COCALDOSUL (Cocal do Sul)", regiao: "SC", prefixoIpoe: "3", prefixoPpoe: "13", placasIpoe: [1,2,3,4,5,6,7,8], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-AZ", nome: "OLT-AZ (Azambuja)", regiao: "SC", prefixoIpoe: "4", prefixoPpoe: "14", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-M.F", nome: "OLT-M.F (Morro da Fumaça)", regiao: "SC", prefixoIpoe: "5", prefixoPpoe: "15", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-13", nome: "OLT-13 (Treze de Maio)", regiao: "SC", prefixoIpoe: "6", prefixoPpoe: "16", placasIpoe: [1,2,3,4,5,6], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-VILA RICA", nome: "OLT-VILA RICA", regiao: "SC", prefixoIpoe: "7", prefixoPpoe: "17", placasIpoe: [1,2,3,4], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Urussanga", authPpoe: "NE20-Urussanga", dstNat: "100.98.78.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
 
-      { id: "OLT-ORL", nome: "OLT-ORL (Orleans)", regiao: "SC", authIpoe: "NE20-Orleans", authPpoe: "NE20-Orleans", dstNat: "100.98.65.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-AMZ", nome: "OLT-AMZ (Armazém)", regiao: "SC", authIpoe: "NE20-Orleans", authPpoe: "NE20-Orleans", dstNat: "100.98.65.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-LAURO MULLER", nome: "OLT-LAURO MULLER", regiao: "SC", authIpoe: "NE20-ORL", authPpoe: "NE20-ORL", dstNat: "100.98.65.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-SL", nome: "OLT-SL (São Ludgero)", regiao: "SC", authIpoe: "NE20-SL", authPpoe: "NE20-SL", dstNat: "100.98.75.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
-      { id: "OLT-BN", nome: "OLT-BN (Braço do Norte)", regiao: "SC", authIpoe: "NE20-SL", authPpoe: "NE20-SL", dstNat: "100.98.75.0/24", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonDefault: 8, ppoePlaca14Pon16: true },
+      { id: "OLT-ORL", nome: "OLT-ORL (Orleans)", regiao: "SC", prefixoIpoe: "1", prefixoPpoe: "11", placasIpoe: [1,2,3,4,5,6,7,8,11,12], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Orleans", authPpoe: "NE20-Orleans", dstNat: "100.98.65.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-AMZ", nome: "OLT-AMZ (Armazém)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4,5,6], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-Orleans", authPpoe: "NE20-Orleans", dstNat: "100.98.65.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-LAURO MULLER", nome: "OLT-LAURO MULLER", regiao: "SC", prefixoIpoe: "3", prefixoPpoe: "13", placasIpoe: [1,2,3,4,5,6], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-ORL", authPpoe: "NE20-ORL", dstNat: "100.98.65.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-SL", nome: "OLT-SL (São Ludgero)", regiao: "SC", prefixoIpoe: "1", prefixoPpoe: "11", placasIpoe: [1,2,3,4,5,6,7,8,11,12], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-SL", authPpoe: "NE20-SL", dstNat: "100.98.75.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
+      { id: "OLT-BN", nome: "OLT-BN (Braço do Norte)", regiao: "SC", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE20-SL", authPpoe: "NE20-SL", dstNat: "100.98.75.0/24", bridge: "2020", uru: "665", jogosIpoe: "556", jogosPpoe: "555", maxPonIpoe: 8, maxPonPpoe: 16 },
 
-      { id: "OLT-JAM ( PR )", nome: "OLT-JAM (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-EPN ( PR )", nome: "OLT-EPN (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-CAJ ( PR )", nome: "OLT-CAJ (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-STE (PR)", nome: "OLT-STE (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-AMR ( PR )", nome: "OLT-AMR (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-BVI ( PR)", nome: "OLT-BVI (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-PLR ( PR)", nome: "OLT-PLR (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-VTA ( PR)", nome: "OLT-VTA (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-BAC ( PR)", nome: "OLT-BAC (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true },
-      { id: "OLT-GNI (PR)", nome: "OLT-GNI (PR)", regiao: "PR", authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonDefault: 16, ppoePlaca14Pon16: true }
+      { id: "OLT-JAM ( PR )", nome: "OLT-JAM (PR)", regiao: "PR", prefixoIpoe: "1", prefixoPpoe: "11", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-EPN ( PR )", nome: "OLT-EPN (PR)", regiao: "PR", prefixoIpoe: "2", prefixoPpoe: "12", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-CAJ ( PR )", nome: "OLT-CAJ (PR)", regiao: "PR", prefixoIpoe: "3", prefixoPpoe: "13", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-STE (PR)", nome: "OLT-STE (PR)", regiao: "PR", prefixoIpoe: "4", prefixoPpoe: "14", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-AMR ( PR )", nome: "OLT-AMR (PR)", regiao: "PR", prefixoIpoe: "5", prefixoPpoe: "15", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-BVI ( PR)", nome: "OLT-BVI (PR)", regiao: "PR", prefixoIpoe: "6", prefixoPpoe: "16", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-PLR ( PR)", nome: "OLT-PLR (PR)", regiao: "PR", prefixoIpoe: "7", prefixoPpoe: "17", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-VTA ( PR)", nome: "OLT-VTA (PR)", regiao: "PR", prefixoIpoe: "8", prefixoPpoe: "18", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-BAC ( PR)", nome: "OLT-BAC (PR)", regiao: "PR", prefixoIpoe: "9", prefixoPpoe: "19", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 },
+      { id: "OLT-GNI (PR)", nome: "OLT-GNI (PR)", regiao: "PR", prefixoIpoe: "10", prefixoPpoe: "20", placasIpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], placasPpoe: [1,2,3,4,5,6,7,8,11,12,13,14,15,16], authIpoe: "NE8K-JAM", authPpoe: "NE8K-JAM", dstNat: "100.71.62.0/24 | 100.71.63.0/24", bridge: "2020", uru: "Não tem", jogosIpoe: "552 (IPoE PR)", jogosPpoe: "2057 (TB PR)", maxPonIpoe: 16, maxPonPpoe: 16 }
     ];
 
     const condominios = [
@@ -1083,14 +1083,15 @@
     }
 
     function populatePlacasPons() {
+      const olt = getSelectedOlt();
       const tipo = document.getElementById('vlan-tipo').value;
       const placaSel = document.getElementById('vlan-placa');
       const prevPlaca = parseInt(placaSel.value, 10) || 1;
       const prevPon = parseInt(document.getElementById('vlan-pon').value, 10) || 1;
 
-      const placasIpoe = [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15];
-      const placasPpoe = [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16];
-      const lista = tipo === 'ppoe' ? placasPpoe : placasIpoe;
+      const lista = tipo === 'ppoe'
+        ? (olt.placasPpoe || [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16])
+        : (olt.placasIpoe || [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16]);
 
       placaSel.innerHTML = '';
       lista.forEach(p => {
@@ -1107,14 +1108,12 @@
     function updatePonOptions(preferredPon = 1) {
       const olt = getSelectedOlt();
       const tipo = document.getElementById('vlan-tipo').value;
-      const placa = parseInt(document.getElementById('vlan-placa').value, 10);
       const ponSel = document.getElementById('vlan-pon');
       ponSel.innerHTML = '';
 
-      let maxPon = olt.maxPonDefault || 8;
-      if (tipo === 'ppoe' && placa === 14 && olt.ppoePlaca14Pon16) {
-        maxPon = 16;
-      }
+      const maxPon = tipo === 'ppoe'
+        ? (olt.maxPonPpoe || 16)
+        : (olt.maxPonIpoe || 16);
 
       for (let i = 1; i <= maxPon; i++) {
         const opt = document.createElement('option');
@@ -1199,22 +1198,28 @@
       if (tipo === 'ipoe') {
         const placa = parseInt(document.getElementById('vlan-placa').value, 10);
         const pon = parseInt(document.getElementById('vlan-pon').value, 10);
-        const vlan = `2${placa}${pon}`;
+        const vlan = `${olt.prefixoIpoe}${placa}${pon}`;
         labelTop.textContent = `${olt.id} • IPoE • PLACA ${placa} / PON ${pon}`;
         output.textContent = `VLAN ${vlan}`;
         meta.innerHTML = `
           <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
           <div class="meta-box"><small>Autenticador</small><strong>${olt.authIpoe}</strong></div>
           <div class="meta-box"><small>Bloco DST-NAT</small><strong>${olt.dstNat}</strong></div>
-          <div class="meta-box"><small>Pool Jogos</small><strong>${olt.jogosIpoe}</strong></div>
+          <div class="meta-box"><small>Pool Jogos / Bridge / URU</small><strong>Jogos ${olt.jogosIpoe} | Bridge ${olt.bridge} | URU ${olt.uru}</strong></div>
         `;
       } else if (tipo === 'ppoe') {
         const placa = parseInt(document.getElementById('vlan-placa').value, 10);
         const pon = parseInt(document.getElementById('vlan-pon').value, 10);
         let vlan = '';
-        if (placa >= 1 && placa <= 8) vlan = `${placa}${pon}`;
-        else if (placa === 14) vlan = `14${pon}`;
-        else vlan = `3${placa}${pon}`;
+        if (olt.regiao === 'PR') {
+          vlan = `${olt.prefixoPpoe}${placa}${pon}`;
+        } else if (placa >= 1 && placa <= 8) {
+          vlan = `${placa}${pon}`;
+        } else if (placa === 14) {
+          vlan = `14${pon}`;
+        } else {
+          vlan = `3${placa}${pon}`;
+        }
 
         labelTop.textContent = `${olt.id} • PPoE • PLACA ${placa} / PON ${pon}`;
         output.textContent = `VLAN ${vlan}`;
@@ -1222,7 +1227,7 @@
           <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
           <div class="meta-box"><small>Autenticador</small><strong>${olt.authPpoe}</strong></div>
           <div class="meta-box"><small>Bloco DST-NAT</small><strong>${olt.dstNat}</strong></div>
-          <div class="meta-box"><small>Pool Jogos / TB</small><strong>${olt.jogosPpoe}</strong></div>
+          <div class="meta-box"><small>Pool Jogos / Bridge / URU</small><strong>Jogos ${olt.jogosPpoe} | Bridge ${olt.bridge} | URU ${olt.uru}</strong></div>
         `;
       } else if (tipo === 'condominio') {
         const vlan = document.getElementById('cond-select').value;
@@ -1239,15 +1244,16 @@
           <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
           <div class="meta-box"><small>Condomínio</small><strong>${item ? item.nome : '-'}</strong></div>
           <div class="meta-box"><small>Pool Jogos Condomínio</small><strong>VLAN 557</strong></div>
-          <div class="meta-box"><small>Autenticador</small><strong>${olt.authIpoe}</strong></div>
+          <div class="meta-box"><small>Autenticador / DST-NAT</small><strong>${olt.authIpoe} • ${olt.dstNat}</strong></div>
         `;
       } else if (tipo === 'bridge') {
         labelTop.textContent = `${olt.id} • ONU EM BRIDGE`;
-        output.textContent = 'VLAN 2020';
+        output.textContent = `VLAN ${olt.bridge}`;
         meta.innerHTML = `
           <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
           <div class="meta-box"><small>Cenário</small><strong>ONU em Bridge</strong></div>
           <div class="meta-box"><small>Autenticador</small><strong>${olt.authIpoe}</strong></div>
+          <div class="meta-box"><small>DST-NAT</small><strong>${olt.dstNat}</strong></div>
         `;
       } else if (tipo === 'uru') {
         labelTop.textContent = `${olt.id} • AUTENTICA URU`;
@@ -1262,11 +1268,12 @@
         }
       } else if (tipo === 'jogos') {
         labelTop.textContent = `${olt.id} • POOL JOGOS`;
-        output.textContent = olt.regiao === "PR" ? "IPoE PR: 552" : "IPoE 556 | PPoE 555 | Cond 557";
+        output.textContent = olt.regiao === "PR" ? `IPoE ${olt.jogosIpoe} | TB ${olt.jogosPpoe}` : `IPoE ${olt.jogosIpoe} | PPoE ${olt.jogosPpoe} | Cond 557`;
         meta.innerHTML = `
           <div class="meta-box"><small>OLT Selecionada</small><strong>${olt.nome}</strong></div>
           <div class="meta-box"><small>Regra IPoE</small><strong>${olt.jogosIpoe}</strong></div>
           <div class="meta-box"><small>Regra PPoE / TB</small><strong>${olt.jogosPpoe}</strong></div>
+          <div class="meta-box"><small>DST-NAT</small><strong>${olt.dstNat}</strong></div>
         `;
       }
     }
